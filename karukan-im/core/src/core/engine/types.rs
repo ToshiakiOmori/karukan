@@ -118,6 +118,9 @@ pub struct EngineConfig {
     /// Whether the learning cache offers prefix-matched (predictive)
     /// candidates in addition to exact matches
     pub learning_predictive: bool,
+    /// Commit the selected candidate when a printable character is typed
+    /// during conversion, instead of refining the reading.
+    pub commit_on_input: bool,
     /// Which symbol the `,` `.` `/` `[` `]` keys type
     pub symbol: SymbolStyle,
     /// The width kana input comes out at, per character group
@@ -157,6 +160,7 @@ impl EngineConfig {
             live_conversion: settings.conversion.live_conversion,
             candidate_window: settings.display.candidate_window,
             learning_predictive: settings.learning.predictive,
+            commit_on_input: settings.conversion.commit_on_input,
             symbol: settings.symbol.style(),
             width: settings.width,
             space: settings.symbol.space,
@@ -186,6 +190,7 @@ impl Default for EngineConfig {
             live_conversion: false,
             candidate_window: CandidateWindow::default(),
             learning_predictive: true,
+            commit_on_input: false,
             symbol: SymbolStyle::default(),
             width: WidthRules::default(),
             space: SpaceStyle::default(),
