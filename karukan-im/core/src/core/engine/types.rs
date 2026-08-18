@@ -115,6 +115,9 @@ pub struct EngineConfig {
     pub live_conversion: bool,
     /// When the candidate window (aux line included) opens
     pub candidate_window: CandidateWindow,
+    /// Whether the learning cache offers prefix-matched (predictive)
+    /// candidates in addition to exact matches
+    pub learning_predictive: bool,
     /// Which symbol the `,` `.` `/` `[` `]` keys type
     pub symbol: SymbolStyle,
     /// The width kana input comes out at, per character group
@@ -153,6 +156,7 @@ impl EngineConfig {
             verbose: settings.display.verbose,
             live_conversion: settings.conversion.live_conversion,
             candidate_window: settings.display.candidate_window,
+            learning_predictive: settings.learning.predictive,
             symbol: settings.symbol.style(),
             width: settings.width,
             space: settings.symbol.space,
@@ -181,6 +185,7 @@ impl Default for EngineConfig {
             verbose: false,
             live_conversion: false,
             candidate_window: CandidateWindow::default(),
+            learning_predictive: true,
             symbol: SymbolStyle::default(),
             width: WidthRules::default(),
             space: SpaceStyle::default(),
