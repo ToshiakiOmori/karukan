@@ -30,6 +30,7 @@ mod single_kanji;
 mod source_filter;
 mod strategy;
 mod surrounding;
+mod system_dict;
 mod transliterate;
 mod version;
 mod width;
